@@ -161,11 +161,11 @@ dialog::backdrop { background: rgba(46, 38, 34, .6); }
 .facts li::before { content: "◆"; color: var(--gold); font-size: 8px; margin-right: 10px; vertical-align: 2px; }
 
 /* How to buy: a real sequence, in roman numerals */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; list-style: none; margin: 56px 0 0; padding: 0; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; max-width: 820px; list-style: none; margin: 56px auto 0; padding: 0; }
 .steps li { text-align: center; }
 .steps .num { font: 300 64px/1 var(--display); color: var(--gold); display: block; }
 .steps h3 { font: 500 13px/1.4 var(--caps); letter-spacing: .2em; text-transform: uppercase; margin: 18px 0 12px; }
-.steps p { margin: 0 auto; color: var(--ink-2); max-width: 20em; }
+.steps p { margin: 0 auto 12px; color: var(--ink-2); max-width: 22em; }
 
 /* Commissions */
 .commission { position: relative; text-align: center; padding: 72px 40px; border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 6px; margin: 6px; background: var(--wall); }
@@ -293,7 +293,6 @@ footer .ornament { color: var(--gold); margin-block: 18px 30px; }
       <figure class="oval"><img src="img/artista.jpg" alt="" id="artist-img" width="600" height="800"></figure>
       <div class="txt">
         <span class="caps eyebrow">A artista</span>
-        <h2>Sobre <em>mim</em></h2>
         <div class="bio" id="bio"></div>
         <span class="sign" data-bind="assinatura"></span>
         <ul class="facts" id="facts"></ul>
@@ -309,25 +308,12 @@ footer .ornament { color: var(--gold); margin-block: 18px 30px; }
         <svg class="ornament" aria-hidden="true"><use href="#orn"/></svg>
       </div>
       <ol class="steps">
-        <li><span class="num">I</span><h3>Escolha a obra</h3><p>Clique num desenho para ver as medidas, a técnica e o preço.</p></li>
-        <li><span class="num">II</span><h3>Fale comigo</h3><p>Carregue em "Quero esta obra" e envie a mensagem por WhatsApp ou email. Respondo pessoalmente.</p></li>
-        <li><span class="num">III</span><h3>Receba em casa</h3><p data-bind="envio"></p></li>
+        <li><span class="num">I</span><h3>Escolha a obra</h3><p>Clique na fotografia da obra de sua eleição, para ver a dimensão, o preço e os custos de envio estimados.</p><p>Para fazer a sua encomenda e esclarecer quaisquer dúvidas, envie mensagem por WhatsApp ou um email.</p></li>
+        <li><span class="num">II</span><h3>Receba em casa</h3><p data-bind="envio"></p></li>
       </ol>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="commission">
-      <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
-      <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
-      <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
-      <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
-      <span class="caps eyebrow">Por encomenda</span>
-      <h2>Um desenho <em>só seu</em></h2>
-      <p>Para oferecer num aniversário, num batizado ou para o quarto de um neto. Conte-me a sua ideia e desenho-a especialmente para si.</p>
-      <a class="btn" id="commission-btn" target="_blank" rel="noopener">Pedir uma encomenda</a>
-    </div>
-  </div>
 </main>
 
 <footer id="contacto">
@@ -363,7 +349,7 @@ const SITE = {
   whatsapp: "351900000000",          // indicativo + número, sem espaços nem +
   email: "atelier@exemplo.pt",
   instagram: "atelier.exemplo",     // sem @
-  envio: "Entrego em mão na minha zona ou envio por correio para todo o país, bem protegido. Pagamento por MB WAY ou transferência.",
+  envio: "Entregamos em mão na zona de Loures ou enviamos via correio para todo o país. Pagamento por MB WAY ou transferência bancária.",
   quadros: [
     // titulo: o número do quadro, pela ordem em que aparece (1, 2, 3, ...)
     // moldura: "foto" = a foto já mostra a moldura verdadeira
@@ -372,9 +358,8 @@ const SITE = {
       titulo: "1",
       imagem: "img/quadros/f14.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma mandala de folhas e flores em azul, coral, verde e amarelo."
     },
@@ -382,9 +367,8 @@ const SITE = {
       titulo: "2",
       imagem: "img/quadros/qlmd-5.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um círculo de camélias cor-de-rosa rodeadas de pequenas flores, botões e folhas."
     },
@@ -392,29 +376,26 @@ const SITE = {
       titulo: "3",
       imagem: "img/quadros/qlmd-6.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
-      estado: "disponivel",
+      preco: 30,
+      estado: "vendido",
       descricao: "Papoilas e peónias em laranja, pêssego e amarelo, com botões verdes e folhagem."
     },
     {
       titulo: "4",
       imagem: "img/quadros/qlmd-7.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
-      estado: "disponivel",
+      preco: 30,
+      estado: "vendido",
       descricao: "Uma mandala de flores e arabescos em laranja e verde-água."
     },
     {
       titulo: "5",
       imagem: "img/quadros/qlmd-8.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma mandala de flores e arabescos em azul e dourado."
     },
@@ -422,9 +403,8 @@ const SITE = {
       titulo: "6",
       imagem: "img/quadros/qlmd-9.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Uma chávena de porcelana cheia de flores e folhas em laranja e verde-água."
     },
@@ -432,9 +412,8 @@ const SITE = {
       titulo: "7",
       imagem: "img/quadros/qlmd-10.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Uma chávena de porcelana cheia de flores azuis, com folhas verdes e douradas."
     },
@@ -442,9 +421,8 @@ const SITE = {
       titulo: "8",
       imagem: "img/quadros/qlmd-11.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Uma chávena de porcelana cheia de flores amarelas e folhagem verde."
     },
@@ -452,9 +430,8 @@ const SITE = {
       titulo: "9",
       imagem: "img/quadros/qlmd-12.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Uma chávena com um ramo de folhas, bagas e flores em laranja e lilás."
     },
@@ -462,7 +439,6 @@ const SITE = {
       titulo: "10",
       imagem: "img/quadros/qflv-3.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
       preco: null,
       estado: "disponivel",
@@ -472,9 +448,8 @@ const SITE = {
       titulo: "11",
       imagem: "img/quadros/qani-1.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Uma corujinha cor-de-rosa sobre um tronco, rodeada de cogumelos."
     },
@@ -482,9 +457,8 @@ const SITE = {
       titulo: "12",
       imagem: "img/quadros/qani-2.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Uma corça com asas e uma flor cor-de-rosa, junto a uma cascata e a nenúfares."
     },
@@ -492,9 +466,8 @@ const SITE = {
       titulo: "13",
       imagem: "img/quadros/qflv-4.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um ramo de tulipas cor-de-rosa e lilás com folhas verde-acinzentadas."
     },
@@ -502,9 +475,8 @@ const SITE = {
       titulo: "14",
       imagem: "img/quadros/qflv-5.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma coroa de flores azuis e botões dourados com folhagem delicada."
     },
@@ -512,9 +484,8 @@ const SITE = {
       titulo: "15",
       imagem: "img/quadros/qlmd-13.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma chávena de porcelana cheia de flores cor-de-rosa, com folhas a traço."
     },
@@ -522,9 +493,8 @@ const SITE = {
       titulo: "16",
       imagem: "img/quadros/qflv-6.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um vaso com hortênsias azuis, folhas verdes e fetos dourados."
     },
@@ -532,9 +502,8 @@ const SITE = {
       titulo: "17",
       imagem: "img/quadros/qflv-7.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Magnólias cor-de-laranja com botões e folhas verde-acinzentadas."
     },
@@ -542,9 +511,8 @@ const SITE = {
       titulo: "18",
       imagem: "img/quadros/q18.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Papoilas em tons de coral, rosa e laranja, com folhagem verde-acinzentada."
     },
@@ -552,9 +520,8 @@ const SITE = {
       titulo: "19",
       imagem: "img/quadros/q19.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um ramo de tulipas em tons de coral e vermelho, com folhas verde-claras."
     },
@@ -562,9 +529,8 @@ const SITE = {
       titulo: "20",
       imagem: "img/quadros/q20.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma flor de jarro branca com folha verde, desenhada a traço fino."
     },
@@ -572,9 +538,8 @@ const SITE = {
       titulo: "21",
       imagem: "img/quadros/q21.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 20,
       estado: "disponivel",
       descricao: "Ramo de flores cor-de-rosa com folhas verde-azuladas."
     },
@@ -582,9 +547,8 @@ const SITE = {
       titulo: "22",
       imagem: "img/quadros/q22.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma chávena de porcelana dourada cheia de flores amarelas e laranja."
     },
@@ -592,9 +556,8 @@ const SITE = {
       titulo: "23",
       imagem: "img/quadros/q23.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma chávena de porcelana cheia de flores cor-de-rosa e lilás, com folhas verdes."
     },
@@ -602,9 +565,8 @@ const SITE = {
       titulo: "24",
       imagem: "img/quadros/q24.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Papoilas vermelhas com espigas douradas e ervas finas."
     },
@@ -612,9 +574,8 @@ const SITE = {
       titulo: "25",
       imagem: "img/quadros/q25.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Um ramo de flores roxas e lilás, com hastes e folhas delicadas."
     },
@@ -622,9 +583,8 @@ const SITE = {
       titulo: "26",
       imagem: "img/quadros/q26.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um ramo de flores azuis e uma rosa vermelha, com folhas às riscas."
     },
@@ -632,9 +592,8 @@ const SITE = {
       titulo: "27",
       imagem: "img/quadros/q27.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Girassol, dálias e margarida em amarelo, azul e laranja, com bagas e folhas verde-claras."
     },
@@ -642,9 +601,8 @@ const SITE = {
       titulo: "28",
       imagem: "img/quadros/q28.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Magnólias cor-de-laranja com botões e folhas verdes."
     },
@@ -652,9 +610,8 @@ const SITE = {
       titulo: "29",
       imagem: "img/quadros/q29.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Copos-de-leite lilás com folhas verdes e douradas."
     },
@@ -662,9 +619,8 @@ const SITE = {
       titulo: "30",
       imagem: "img/quadros/q30.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um ramo de flores em laranja, vermelho e amarelo, com pequenas flores verdes."
     },
@@ -672,9 +628,8 @@ const SITE = {
       titulo: "31",
       imagem: "img/quadros/q31.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma mandala de flores e arabescos em laranja e verde-água."
     },
@@ -682,9 +637,8 @@ const SITE = {
       titulo: "32",
       imagem: "img/quadros/q32.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma mandala de flores e arabescos em azul e cinzento."
     },
@@ -692,9 +646,8 @@ const SITE = {
       titulo: "33",
       imagem: "img/quadros/q33.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 25,
       estado: "disponivel",
       descricao: "Uma chávena de porcelana cheia de flores lilás e folhas verdes."
     },
@@ -702,9 +655,8 @@ const SITE = {
       titulo: "34",
       imagem: "img/quadros/q34.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Copos-de-leite amarelos com folhas verdes e douradas."
     },
@@ -712,9 +664,8 @@ const SITE = {
       titulo: "35",
       imagem: "img/quadros/q35.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Rosas cor-de-rosa com flores amarelas, fetos dourados e folhas verde-água."
     },
@@ -722,9 +673,8 @@ const SITE = {
       titulo: "36",
       imagem: "img/quadros/q36.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Magnólias em tons de laranja e castanho, com botões e folhas."
     },
@@ -732,9 +682,8 @@ const SITE = {
       titulo: "37",
       imagem: "img/quadros/q37.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um ramo de rosas cor de pêssego e laranja, com folhas castanhas e vermelhas."
     },
@@ -742,9 +691,8 @@ const SITE = {
       titulo: "38",
       imagem: "img/quadros/q38.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Rosas e papoilas em tons de laranja, com folhas vermelhas e castanhas."
     },
@@ -752,9 +700,8 @@ const SITE = {
       titulo: "39",
       imagem: "img/quadros/q39.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Uma composição simétrica de flores, folhas e bagas em cor-de-rosa, lilás e verde."
     },
@@ -762,9 +709,8 @@ const SITE = {
       titulo: "40",
       imagem: "img/quadros/q40.jpg",
       moldura: "foto",
-      tecnica: "Lápis de cor sobre papel",
       medidas: "",
-      preco: null,
+      preco: 30,
       estado: "disponivel",
       descricao: "Um ramo de tulipas laranja, amarelas e coral, com folhas verde-acinzentadas."
     }
@@ -825,7 +771,7 @@ const SITE = {
         </button>
         <div>
           <h3>${esc(q.titulo)}</h3>
-          <div class="meta caps">${[q.tecnica, (q.medidas || '').split(',')[0]].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ')}</div>
+          <div class="meta caps">${[(q.medidas || '').split(',')[0]].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ')}</div>
           <div class="price">${precoTxt(q)}</div>
         </div>
       </article>`).join('');
@@ -849,7 +795,7 @@ const SITE = {
         <span class="caps eyebrow" style="margin:0;color:${disp ? 'var(--gold-dk)' : 'var(--rose)'}">${ESTADO[q.estado]}</span>
         <h3 id="dlg-title">${esc(q.titulo)}</h3>
         <p style="margin:0;color:var(--ink-2)">${esc(q.descricao || '')}</p>
-        <dl><dt>Técnica</dt><dd>${esc(q.tecnica)}</dd>${q.medidas ? `<dt>Medidas</dt><dd>${esc(q.medidas)}</dd>` : ''}<dt>Obra</dt><dd>Original, exemplar único</dd></dl>
+        <dl>${q.medidas ? `<dt>Medidas</dt><dd>${esc(q.medidas)}</dd>` : ''}<dt>Obra</dt><dd>Original</dd></dl>
         <div class="price" style="${disp ? '' : 'color:var(--ink-3);text-decoration:line-through'}${q.preco ? '' : ';font-size:26px'}">${precoTxt(q)}</div>
         <div class="actions">
           ${disp ? `<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${ICON.wa} Quero esta obra</a>
@@ -863,7 +809,6 @@ const SITE = {
   }
   $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
 
-  $('#commission-btn').href = wa('Olá! Gostava de encomendar um desenho. A minha ideia é…');
   $('#contacts').innerHTML = `
     <a href="${wa('Olá! Vim pelo site.')}" target="_blank" rel="noopener">${ICON.wa} +${esc(SITE.whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'))}</a>
     <a href="mailto:${esc(SITE.email)}">${ICON.mail} ${esc(SITE.email)}</a>
