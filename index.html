@@ -738,10 +738,11 @@ const SITE = {
 
   // moldura: "foto" = the photo already shows the real frame; otherwise the site draws a gilt frame
   function frame(q, slim, lazy) {
-    const img = `<img src="${esc(q.imagem)}" alt="${esc(q.titulo)}"${lazy ? ' loading="lazy"' : ''}>`;
+    const img = `<img src="${esc(q.imagem)}" alt="${esc(nome(q))}"${lazy ? ' loading="lazy"' : ''}>`;
     if (q.moldura === 'foto') return `<div class="photo">${img}</div>`;
     return `<div class="${slim ? 'slim' : 'gilt'}"><div class="mat">${img}</div></div>`;
   }
+  const nome = q => `Quadro ${q.titulo}`;
   const precoTxt = q => q.preco ? eur(q.preco) : 'Preço sob consulta';
   const quadros = SITE.quadros.map((q, i) => ({ ...q, i }));
   const destaque = quadros.find(q => q.estado === 'disponivel') || quadros[0];
@@ -760,14 +761,14 @@ const SITE = {
     const list = quadros.filter(q => filtro === 'todos' || q.estado === filtro);
     const cards = list.map(q => `
       <article class="piece ${q.estado === 'vendido' ? 'sold' : ''}">
-        <button class="open" type="button" data-open="${q.i}" aria-label="Ver ${esc(q.titulo)}">
+        <button class="open" type="button" data-open="${q.i}" aria-label="Ver ${esc(nome(q))}">
           <div style="position:relative">
             ${q.estado !== 'disponivel' ? `<span class="badge">${ESTADO[q.estado]}</span>` : ''}
             ${frame(q, true, true)}
           </div>
         </button>
         <div>
-          <h3>${esc(q.titulo)}</h3>
+          <h3>${esc(nome(q))}</h3>
           <div class="meta caps">${[(q.medidas || '').split(',')[0]].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ')}</div>
           <div class="price">${precoTxt(q)}</div>
         </div>
@@ -783,21 +784,21 @@ const SITE = {
 
   function open(i) {
     const q = quadros[i];
-    const msg = `Olá! Vi no site a obra "${q.titulo}"${q.preco ? ` (${eur(q.preco)})` : ''} e tenho interesse. Ainda está disponível?`;
+    const msg = `Olá! Vi no site o ${nome(q)}${q.preco ? ` (${eur(q.preco)})` : ''} e tenho interesse. Ainda está disponível?`;
     const disp = q.estado === 'disponivel';
     $('#sheet').innerHTML = `
       <button class="x" type="button" id="x" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div class="pic">${frame(q, false)}</div>
       <div class="txt">
         <span class="caps eyebrow" style="margin:0;color:${disp ? 'var(--gold-dk)' : 'var(--rose)'}">${ESTADO[q.estado]}</span>
-        <h3 id="dlg-title">${esc(q.titulo)}</h3>
+        <h3 id="dlg-title">${esc(nome(q))}</h3>
         <p style="margin:0;color:var(--ink-2)">${esc(q.descricao || '')}</p>
         <dl>${q.medidas ? `<dt>Medidas</dt><dd>${esc(q.medidas)}</dd>` : ''}<dt>Obra</dt><dd>Original</dd></dl>
         <div class="price" style="${disp ? '' : 'color:var(--ink-3);text-decoration:line-through'}${q.preco ? '' : ';font-size:26px'}">${precoTxt(q)}</div>
         <div class="actions">
           ${disp ? `<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${ICON.wa} Quero esta obra</a>
-                    <a class="btn ghost" href="${mail('Obra: ' + q.titulo, msg)}">${ICON.mail} Email</a>`
-                 : `<a class="btn" href="${wa(`Olá! Vi a obra "${q.titulo}" no site. Faz alguma semelhante?`)}" target="_blank" rel="noopener">${ICON.wa} Pedir uma semelhante</a>`}
+                    <a class="btn ghost" href="${mail(nome(q), msg)}">${ICON.mail} Email</a>`
+                 : `<a class="btn" href="${wa(`Olá! Vi o ${nome(q)} no site. Faz algum semelhante?`)}" target="_blank" rel="noopener">${ICON.wa} Pedir uma semelhante</a>`}
         </div>
         <p class="small">${esc(SITE.envio)}</p>
       </div>`;
