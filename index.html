@@ -126,6 +126,16 @@ section { padding-block: 96px; }
 .photo img { width: 100%; height: auto; }   /* never crop: the real frame must stay whole */
 .piece .open:hover .photo { transform: translateY(-6px); box-shadow: 0 36px 48px -26px rgba(46, 38, 34, .75), 0 8px 14px -8px rgba(46, 38, 34, .35); }
 .sheet .pic .photo { width: min(380px, 100%); }
+.pecas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 48px; }
+.pecas-grid .piece .thumb { display: block; aspect-ratio: 3 / 4; background: #fff; box-shadow: 0 0 0 8px #fff, 0 0 0 9px #e5dccb, 0 26px 40px -24px rgba(46, 38, 34, .6); overflow: hidden; transition: transform .4s ease; }
+.pecas-grid .piece .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pecas-grid .piece .open:hover .thumb { transform: translateY(-6px); }
+.sheet .pic .one { width: min(380px, 100%); background: #fff; box-shadow: 0 0 0 8px #fff, 0 0 0 9px #e5dccb, 0 26px 40px -24px rgba(46, 38, 34, .6); }
+.sheet .pic .one img { width: 100%; height: auto; display: block; max-height: 62vh; object-fit: contain; }
+.sheet .pic .thumbs { display: flex; gap: 10px; justify-content: center; margin-top: 26px; }
+.sheet .pic .thumbs button { all: unset; cursor: pointer; width: 54px; height: 54px; background: #fff; box-shadow: 0 0 0 1px #e5dccb; opacity: .6; }
+.sheet .pic .thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--gold); }
+.sheet .pic .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .soon .mat div { aspect-ratio: 3 / 4; width: 100%; display: grid; place-items: center; border: 1px solid var(--line); background: #f7f1e6; }
 .soon span { font: italic 400 22px/1.3 var(--display); color: var(--ink-3); padding: 12px; }
 
@@ -192,7 +202,7 @@ footer .ornament { color: var(--gold); margin-block: 18px 30px; }
   .hero .txt { text-align: center; }
   .hero .lede { margin-inline: auto; }
   .hero .ctas { justify-content: center; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 28px; }
+  .grid, .pecas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 28px; }
   .steps { grid-template-columns: 1fr; gap: 44px; }
   .sheet { grid-template-columns: 1fr; }
   .sheet .pic { padding: 76px 24px 36px; }
@@ -207,7 +217,7 @@ footer .ornament { color: var(--gold); margin-block: 18px 30px; }
   section { padding-block: 72px; }
   nav.main ul { gap: 0 22px; }
   nav.main a { font-size: 11px; letter-spacing: .18em; }
-  .grid { grid-template-columns: 1fr; padding-inline: 20px; }
+  .grid, .pecas-grid { grid-template-columns: 1fr; padding-inline: 20px; }
   .hang { width: min(320px, 88%); }
   .commission { padding: 60px 22px; }
   .sheet h3 { font-size: 38px; }
@@ -248,6 +258,7 @@ footer .ornament { color: var(--gold); margin-block: 18px 30px; }
   <nav class="main" aria-label="Principal">
     <ul>
       <li><a href="#obras">Obras</a></li>
+      <li><a href="#pecas">Peças decorativas</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#adquirir">Como adquirir</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -285,6 +296,17 @@ footer .ornament { color: var(--gold); margin-block: 18px 30px; }
       </div>
       <div class="filters" role="group" aria-label="Filtrar obras" id="filters"></div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="pecas">
+    <div class="wrap">
+      <div class="head">
+        <span class="caps eyebrow">Feitas à mão</span>
+        <h2>Peças <em>decorativas</em></h2>
+        <svg class="ornament" aria-hidden="true"><use href="#orn"/></svg>
+      </div>
+      <div class="pecas-grid" id="pecas-grid"></div>
     </div>
   </section>
 
@@ -348,6 +370,20 @@ const SITE = {
   email: "mdesteves28@gmail.com",
   instagram: "handmade_bydulce",     // sem @
   envio: "Entregamos em mão na zona de Loures ou enviamos via correio para todo o país. Pagamento por MB WAY ou transferência bancária.",
+  pecas: [
+    { titulo: "Presépio com Reis Magos", imagens: ["img/pecas/p-presepio-reis.jpg"], preco: null,
+      descricao: "Presépio dentro de uma moldura em forma de tronco, com os Reis Magos, a Sagrada Família e estrelas douradas." },
+    { titulo: "Sagrada Família", imagens: ["img/pecas/p-sagrada-familia.jpg"], preco: null,
+      descricao: "Sagrada Família em tons de branco e dourado, com detalhes em verde-água e rosa." },
+    { titulo: "Anjo", imagens: ["img/pecas/p-anjo.jpg"], preco: null,
+      descricao: "Anjo com asas lilás e vestido decorado com flores, em decopagem." },
+    { titulo: "Jarra", imagens: ["img/pecas/p-jarra.jpg"], preco: null,
+      descricao: "Jarra torcida, pintada em tons de rosa e lilás com listas douradas." },
+    { titulo: "Caixa cor-de-rosa", imagens: ["img/pecas/p-caixa-rosa-1.jpg", "img/pecas/p-caixa-rosa-2.jpg"], preco: null,
+      descricao: "Caixa em decopagem, com flores e borboleta na tampa e seis compartimentos no interior." },
+    { titulo: "Caixa azul-petróleo", imagens: ["img/pecas/p-caixa-azul-1.jpg", "img/pecas/p-caixa-azul-2.jpg"], preco: null,
+      descricao: "Caixa em azul-petróleo, com filigrana prateada na tampa e interior em tons de prata." }
+  ],
   quadros: [
     // titulo: o número do quadro, pela ordem em que aparece (1, 2, 3, ...)
     // moldura: "foto" = a foto já mostra a moldura verdadeira
@@ -805,6 +841,42 @@ const SITE = {
     $('#x').onclick = () => $('#dlg').close();
     $('#dlg').showModal();
   }
+  const pecas = (SITE.pecas || []).map((p, i) => ({ ...p, i }));
+  $('#pecas-grid').innerHTML = pecas.map(p => `
+    <article class="piece">
+      <button class="open" type="button" data-peca="${p.i}" aria-label="Ver ${esc(p.titulo)}">
+        <span class="thumb"><img src="${esc(p.imagens[0])}" alt="${esc(p.titulo)}" loading="lazy"></span>
+      </button>
+      <div>
+        <h3>${esc(p.titulo)}</h3>
+        <div class="price">${precoTxt(p)}</div>
+      </div>
+    </article>`).join('');
+  function openPeca(i, k = 0) {
+    const p = pecas[i];
+    const msg = `Olá! Vi no site a peça "${p.titulo}"${p.preco ? ` (${eur(p.preco)})` : ''} e tenho interesse. Ainda está disponível?`;
+    const thumbs = p.imagens.length > 1 ? `<div class="thumbs">${p.imagens.map((src, n) =>
+      `<button type="button" data-img="${n}" aria-label="Foto ${n + 1}" aria-current="${n === k}"><img src="${esc(src)}" alt=""></button>`).join('')}</div>` : '';
+    $('#sheet').innerHTML = `
+      <button class="x" type="button" id="x" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="pic"><div><div class="one"><img src="${esc(p.imagens[k])}" alt="${esc(p.titulo)}"></div>${thumbs}</div></div>
+      <div class="txt">
+        <span class="caps eyebrow" style="margin:0;color:var(--gold-dk)">Disponível</span>
+        <h3 id="dlg-title">${esc(p.titulo)}</h3>
+        <p style="margin:0;color:var(--ink-2)">${esc(p.descricao || '')}</p>
+        <dl><dt>Peça</dt><dd>Original, feita à mão</dd></dl>
+        <div class="price"${p.preco ? '' : ' style="font-size:26px"'}>${precoTxt(p)}</div>
+        <div class="actions">
+          <a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${ICON.wa} Quero esta peça</a>
+          <a class="btn ghost" href="${mail(p.titulo, msg)}">${ICON.mail} Email</a>
+        </div>
+        <p class="small">${esc(SITE.envio)}</p>
+      </div>`;
+    $('#x').onclick = () => $('#dlg').close();
+    $('#sheet').querySelectorAll('[data-img]').forEach(b => b.onclick = () => openPeca(i, +b.dataset.img));
+    if (!$('#dlg').open) $('#dlg').showModal();
+  }
+  $('#pecas-grid').onclick = e => { const b = e.target.closest('[data-peca]'); if (b) openPeca(+b.dataset.peca); };
   $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
 
   $('#contacts').innerHTML = `
