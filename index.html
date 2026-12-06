@@ -130,6 +130,8 @@ section { padding-block: 96px; }
 .pecas-grid .piece .thumb { display: block; aspect-ratio: 3 / 4; background: #fff; box-shadow: 0 0 0 8px #fff, 0 0 0 9px #e5dccb, 0 26px 40px -24px rgba(46, 38, 34, .6); overflow: hidden; transition: transform .4s ease; }
 .pecas-grid .piece .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .pecas-grid .piece .open:hover .thumb { transform: translateY(-6px); }
+.pecas-grid .piece .meta { white-space: pre-line; }
+.pecas-grid .piece.sold .thumb img { filter: saturate(.5) sepia(.15); opacity: .85; }
 .sheet .pic .one { width: min(380px, 100%); background: #fff; box-shadow: 0 0 0 8px #fff, 0 0 0 9px #e5dccb, 0 26px 40px -24px rgba(46, 38, 34, .6); }
 .sheet .pic .one img { width: 100%; height: auto; display: block; max-height: 62vh; object-fit: contain; }
 .sheet .pic .thumbs { display: flex; gap: 10px; justify-content: center; margin-top: 26px; }
@@ -150,7 +152,7 @@ dialog::backdrop { background: rgba(46, 38, 34, .6); }
 .sheet h3 { font-size: 46px; font-style: italic; font-weight: 400; }
 .sheet dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 6px 0; padding-block: 18px; border-block: 1px solid var(--line); }
 .sheet dt { font: 500 10.5px/2 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
-.sheet dd { margin: 0; font-size: 18px; }
+.sheet dd { margin: 0; font-size: 18px; white-space: pre-line; }
 .sheet .price { font: 400 34px/1 var(--display); }
 .sheet .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .sheet .small { font-size: 16px; color: var(--ink-3); font-style: italic; margin: 0; }
@@ -384,37 +386,37 @@ const SITE = {
     { titulo: "6", imagens: ["img/pecas/p-caixa-azul-1.jpg", "img/pecas/p-caixa-azul-2.jpg"], preco: 16, medidas: "Altura 24 cm · Largura 17 cm",
       descricao: "Caixa em azul-petróleo, com filigrana prateada na tampa e interior em tons de prata." }
 ,
-    { titulo: "7", imagens: ["img/pecas/pz-01.jpg"],
+    { titulo: "7", imagens: ["img/pecas/pz-01.jpg"], preco: 15, medidas: "Altura 33 cm · Largura 18 cm",
       descricao: "Leque de madeira decorado com flores e borboleta em relevo, em tons de lilás, azul e verde." },
-    { titulo: "8", imagens: ["img/pecas/pz-02.jpg"],
+    { titulo: "8", imagens: ["img/pecas/pz-02.jpg"], preco: 16, medidas: "Altura 25 cm · Largura 17 cm",
       descricao: "Caixa de madeira com tampa recortada, decorada com motivos azuis, dourados e vermelhos." },
-    { titulo: "9", imagens: ["img/pecas/pz-03.jpg"],
+    { titulo: "9", imagens: ["img/pecas/pz-03.jpg"], preco: 15, medidas: "Altura 20 cm · Largura 15 cm",
       descricao: "Presépio com a Sagrada Família e anjos sob uma cobertura de troncos, em tons de bege, dourado e verde-água." },
-    { titulo: "10", imagens: ["img/pecas/pz-04.jpg"],
+    { titulo: "10", imagens: ["img/pecas/pz-04.jpg"], preco: 15, medidas: "Altura 20 cm · Largura 15 cm",
       descricao: "Sagrada Família em relevo, com auréola rendilhada e manto em azul-turquesa." },
-    { titulo: "11", imagens: ["img/pecas/pz-05.jpg"],
+    { titulo: "11", imagens: ["img/pecas/pz-05.jpg"], preco: 15, medidas: "Altura 20 cm · Largura 15 cm",
       descricao: "Sagrada Família em relevo, com auréola rendilhada, em tons de verde-água, lilás e dourado." },
-    { titulo: "12", imagens: ["img/pecas/pz-06.jpg"],
+    { titulo: "12", imagens: ["img/pecas/pz-06.jpg"], preco: 15, medidas: "Altura 20 cm · Largura 15 cm",
       descricao: "Sagrada Família em relevo, com auréola rendilhada, em tons de branco, rosa e dourado." },
-    { titulo: "13", imagens: ["img/pecas/pz-07.jpg"],
+    { titulo: "13", imagens: ["img/pecas/pz-07.jpg"], preco: 15, medidas: "Altura 25 cm · Largura 8 cm",
       descricao: "Sagrada Família de pé, em tons de azul, rosa, branco e dourado." },
-    { titulo: "14", imagens: ["img/pecas/pz-08.jpg", "img/pecas/pz-09.jpg"],
+    { titulo: "14", imagens: ["img/pecas/pz-08.jpg", "img/pecas/pz-09.jpg"], preco: 18, medidas: "Altura 23 cm · Largura 12 cm",
       descricao: "Sagrada Família numa moldura em forma de tronco, com palmeiras e uma estrela dourada, e o Menino num berço." },
-    { titulo: "15", imagens: ["img/pecas/pz-10.jpg"],
+    { titulo: "15", imagens: ["img/pecas/pz-10.jpg"], preco: 23, medidas: "Altura 20 cm · Largura 15 cm\nAltura 14 cm · Largura 11 cm",
       descricao: "Conjunto de duas peças: São José e Nossa Senhora com o Menino no berço." },
-    { titulo: "16", imagens: ["img/pecas/pz-11.jpg"],
+    { titulo: "16", imagens: ["img/pecas/pz-11.jpg"], preco: 40, medidas: "Altura 17 cm · Largura 17 cm",
       descricao: "Sagrada Família sentada, com mantos decorados em verde-água, rosa e dourado." },
     { titulo: "17", imagens: ["img/pecas/pz-12.jpg"],
       descricao: "Conjunto de presépio com os Reis Magos, a Sagrada Família e o Menino no berço." },
     { titulo: "18", imagens: ["img/pecas/pz-13.jpg"],
       descricao: "Anjo de asas douradas e manto azul-turquesa a proteger a Sagrada Família." },
-    { titulo: "19", imagens: ["img/pecas/pz-14.jpg"],
+    { titulo: "19", imagens: ["img/pecas/pz-14.jpg"], preco: 38, medidas: "Altura 30 cm · Largura 18 cm",
       descricao: "Sagrada Família em tons de rosa, branco-pérola e dourado." },
-    { titulo: "20", imagens: ["img/pecas/pz-15.jpg"],
+    { titulo: "20", imagens: ["img/pecas/pz-15.jpg"], estado: "vendido",
       descricao: "Sagrada Família em tons de branco-pérola, lilás e verde-água, com o Menino no berço." },
-    { titulo: "21", imagens: ["img/pecas/pz-16.jpg"],
+    { titulo: "21", imagens: ["img/pecas/pz-16.jpg"], preco: 10, medidas: "Altura 12 cm · Largura 8 cm",
       descricao: "Anjo pequeno a cantar, com vestido em tons de rosa e prateado." },
-    { titulo: "22", imagens: ["img/pecas/pz-17.jpg"],
+    { titulo: "22", imagens: ["img/pecas/pz-17.jpg"], preco: 10, medidas: "Altura 12 cm · Largura 8 cm",
       descricao: "Anjo pequeno a tocar bandolim, com vestido em laranja e dourado." },
     { titulo: "23", imagens: ["img/pecas/pz-18.jpg"],
       descricao: "Anjo com harpa, asas douradas e vestido decorado em verde-água e rosa." },
@@ -887,9 +889,9 @@ const SITE = {
   const pecas = (SITE.pecas || []).map((p, i) => ({ ...p, i }));
   const pnome = p => `Peça ${p.titulo}`;
   $('#pecas-grid').innerHTML = pecas.map(p => `
-    <article class="piece">
+    <article class="piece ${p.estado === 'vendido' ? 'sold' : ''}">
       <button class="open" type="button" data-peca="${p.i}" aria-label="Ver ${esc(pnome(p))}">
-        <span class="thumb"><img src="${esc(p.imagens[0])}" alt="${esc(pnome(p))}" loading="lazy"></span>
+        <span class="thumb" style="position:relative">${p.estado === 'vendido' ? '<span class="badge">Vendida</span>' : ''}<img src="${esc(p.imagens[0])}" alt="${esc(pnome(p))}" loading="lazy"></span>
       </button>
       <div>
         <h3>${esc(pnome(p))}</h3>
@@ -906,14 +908,16 @@ const SITE = {
       <button class="x" type="button" id="x" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div class="pic"><div><div class="one"><img src="${esc(p.imagens[k])}" alt="${esc(pnome(p))}"></div>${thumbs}</div></div>
       <div class="txt">
-        <span class="caps eyebrow" style="margin:0;color:var(--gold-dk)">Disponível</span>
+        <span class="caps eyebrow" style="margin:0;color:${p.estado === 'vendido' ? 'var(--rose)' : 'var(--gold-dk)'}">${p.estado === 'vendido' ? 'Vendida' : 'Disponível'}</span>
         <h3 id="dlg-title">${esc(pnome(p))}</h3>
         <p style="margin:0;color:var(--ink-2)">${esc(p.descricao || '')}</p>
         <dl>${p.medidas ? `<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>` : ''}<dt>Peça</dt><dd>Original, feita à mão</dd></dl>
         ${p.preco ? `<div class="price">${precoTxt(p)}</div>` : ''}
         <div class="actions">
-          <a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${ICON.wa} Quero esta peça</a>
-          <a class="btn ghost" href="${mail(pnome(p), msg)}">${ICON.mail} Email</a>
+          ${p.estado === 'vendido'
+            ? `<a class="btn" href="${wa(`Olá! Vi a ${pnome(p)} no site. Faz alguma semelhante?`)}" target="_blank" rel="noopener">${ICON.wa} Pedir uma semelhante</a>`
+            : `<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${ICON.wa} Quero esta peça</a>
+          <a class="btn ghost" href="${mail(pnome(p), msg)}">${ICON.mail} Email</a>`}
         </div>
         <p class="small">${esc(SITE.envio)}</p>
       </div>`;
