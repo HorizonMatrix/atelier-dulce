@@ -371,17 +371,17 @@ const SITE = {
   instagram: "handmade_bydulce",     // sem @
   envio: "Entregamos em mão na zona de Loures ou enviamos via correio para todo o país. Pagamento por MB WAY ou transferência bancária.",
   pecas: [
-    { titulo: "1", imagens: ["img/pecas/p-presepio-reis.jpg"],
+    { titulo: "1", imagens: ["img/pecas/p-presepio-reis.jpg"], preco: 48, medidas: "Altura 24 cm · Largura 16 cm",
       descricao: "Presépio dentro de uma moldura em forma de tronco, com os Reis Magos, a Sagrada Família e estrelas douradas." },
-    { titulo: "2", imagens: ["img/pecas/p-sagrada-familia.jpg"],
+    { titulo: "2", imagens: ["img/pecas/p-sagrada-familia.jpg"], preco: 80, medidas: "Altura 33 cm · Largura 17 cm",
       descricao: "Sagrada Família em tons de branco e dourado, com detalhes em verde-água e rosa." },
-    { titulo: "3", imagens: ["img/pecas/p-anjo.jpg"],
+    { titulo: "3", imagens: ["img/pecas/p-anjo.jpg"], preco: 35, medidas: "Altura 42 cm · Largura 14 cm",
       descricao: "Anjo com asas lilás e vestido decorado com flores, em decopagem." },
-    { titulo: "4", imagens: ["img/pecas/p-jarra.jpg"],
+    { titulo: "4", imagens: ["img/pecas/p-jarra.jpg"], preco: 18, medidas: "Altura 32 cm · Largura 23 cm",
       descricao: "Jarra torcida, pintada em tons de rosa e lilás com listas douradas." },
-    { titulo: "5", imagens: ["img/pecas/p-caixa-rosa-1.jpg", "img/pecas/p-caixa-rosa-2.jpg"],
+    { titulo: "5", imagens: ["img/pecas/p-caixa-rosa-1.jpg", "img/pecas/p-caixa-rosa-2.jpg"], preco: 16, medidas: "Altura 24 cm · Largura 17 cm",
       descricao: "Caixa em decopagem, com flores e borboleta na tampa e seis compartimentos no interior." },
-    { titulo: "6", imagens: ["img/pecas/p-caixa-azul-1.jpg", "img/pecas/p-caixa-azul-2.jpg"],
+    { titulo: "6", imagens: ["img/pecas/p-caixa-azul-1.jpg", "img/pecas/p-caixa-azul-2.jpg"], preco: 16, medidas: "Altura 24 cm · Largura 17 cm",
       descricao: "Caixa em azul-petróleo, com filigrana prateada na tampa e interior em tons de prata." }
 ,
     { titulo: "7", imagens: ["img/pecas/pz-01.jpg"],
@@ -893,11 +893,13 @@ const SITE = {
       </button>
       <div>
         <h3>${esc(pnome(p))}</h3>
+        ${p.medidas ? `<div class="meta caps">${esc(p.medidas)}</div>` : ''}
+        ${p.preco ? `<div class="price">${precoTxt(p)}</div>` : ''}
       </div>
     </article>`).join('');
   function openPeca(i, k = 0) {
     const p = pecas[i];
-    const msg = `Olá! Vi no site a ${pnome(p)} e tenho interesse. Ainda está disponível?`;
+    const msg = `Olá! Vi no site a ${pnome(p)}${p.preco ? ` (${eur(p.preco)})` : ''} e tenho interesse. Ainda está disponível?`;
     const thumbs = p.imagens.length > 1 ? `<div class="thumbs">${p.imagens.map((src, n) =>
       `<button type="button" data-img="${n}" aria-label="Foto ${n + 1}" aria-current="${n === k}"><img src="${esc(src)}" alt=""></button>`).join('')}</div>` : '';
     $('#sheet').innerHTML = `
@@ -907,7 +909,8 @@ const SITE = {
         <span class="caps eyebrow" style="margin:0;color:var(--gold-dk)">Disponível</span>
         <h3 id="dlg-title">${esc(pnome(p))}</h3>
         <p style="margin:0;color:var(--ink-2)">${esc(p.descricao || '')}</p>
-        <dl><dt>Peça</dt><dd>Original, feita à mão</dd></dl>
+        <dl>${p.medidas ? `<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>` : ''}<dt>Peça</dt><dd>Original, feita à mão</dd></dl>
+        ${p.preco ? `<div class="price">${precoTxt(p)}</div>` : ''}
         <div class="actions">
           <a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${ICON.wa} Quero esta peça</a>
           <a class="btn ghost" href="${mail(pnome(p), msg)}">${ICON.mail} Email</a>
